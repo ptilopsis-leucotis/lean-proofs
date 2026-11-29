@@ -1,0 +1,3 @@
+import LeanProofs.IrrationalPowRational
+import LeanProofs.QuadraticGaussSum
+import LeanProofs.TicTacToe

@@ -1,0 +1,48 @@
+# lean-proofs
+
+Lean 4 + Mathlib で書いた定理証明の小品集です。
+
+## 内容
+
+* [LeanProofs/TicTacToe.lean](LeanProofs/TicTacToe.lean): **三目並べは引き分け**
+  * ビットボードとアルファベータ法によるミニマックス探索を実装し、双方が最善を尽くすと引き分けになることを `decide +kernel` で検証しています。
+* [LeanProofs/IrrationalPowRational.lean](LeanProofs/IrrationalPowRational.lean): **無理数の無理数乗が有理数になる例**
+  * 無理数 $`a, b`$ で $`a^b \in \mathbb{Q}`$ となるものが存在することを示す古典的な証明です。
+  * Mathlib を使った Lean 環境が正しく動作するかを確認するために用意した、短い証明です。
+* [LeanProofs/QuadraticGaussSum.lean](LeanProofs/QuadraticGaussSum.lean): **2次 Gauss 和**
+  * 任意の自然数 $`N`$ について $`\sum_{r=0}^{N-1} e^{2\pi i r^2/N} = \frac{1+i}{2}\,(1+(-i)^N)\sqrt{N}`$ を示します。
+
+## 動かし方
+
+### 1. Lean をインストール
+
+[elan](https://github.com/leanprover/elan)（Lean のバージョン管理ツール）をインストールします。
+Lean 本体は [lean-toolchain](lean-toolchain) で指定されたバージョン（`v4.36.0`）が自動で入ります。
+
+VS Code に拡張機能 [Lean 4](https://marketplace.visualstudio.com/items?itemName=leanprover.lean4) を入れることでも可能です。
+
+### 2. 本リポジトリを取得してビルド
+
+```sh
+git clone https://github.com/ptilopsis-leucotis/lean-proofs.git
+cd lean-proofs
+lake exe cache get  # ビルド済みの Mathlib をダウンロード（数分）
+lake build          # 全ファイルを検証
+```
+
+`Build completed successfully` と表示されれば、すべての証明が Lean で検証された状態です。
+
+`lake exe cache get` を省くと Mathlib をソースからビルドすることになり、数時間かかります。
+
+### 3. 個別に確認
+
+- VS Code でフォルダを開き、`LeanProofs/` 以下のファイルを開くと、証明の各ステップのゴールが Infoview に表示されます。
+- コマンドラインで 1 ファイルだけ検証する場合は以下です:
+
+  ```sh
+  lake env lean LeanProofs/QuadraticGaussSum.lean
+  ```
+
+## ライセンス
+
+[Apache License 2.0](LICENSE) で公開しています。
