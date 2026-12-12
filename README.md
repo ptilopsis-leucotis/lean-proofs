@@ -14,6 +14,9 @@ Lean 4 + Mathlib で書いた定理証明の小品集です。
 * [LeanProofs/ChernSimons.lean](LeanProofs/ChernSimons.lean): **Chern–Simons 形式のトランスグレッション公式**
   * 抽象的な超可換微分次数付き代数の上で、行列値 1-形式 $`A`$ と曲率 $`F = dA + A^2`$ について $`d\,\mathrm{tr}\!\left(A\,dA + \tfrac{2}{3}A^3\right) = \mathrm{tr}(F^2)`$ を示します。
   * 系として $`\mathrm{tr}(F^2)`$ が閉形式であること（Chern–Weil）も得ます。
+* [LeanProofs/KraftInequality.lean](LeanProofs/KraftInequality.lean): **Kraft の不等式と情報源符号化定理（下界）**
+  * 2 進の語頭符号の符号語長 $`\ell_i`$ について $`\sum_i 2^{-\ell_i} \le 1`$ を示します。
+  * その帰結として、確率分布 $`p`$ に対する平均符号長がエントロピー以上であること、$`H(p) \le \sum_i p_i \ell_i`$（ビット単位）を示します。
 
 ## 動かし方
 
