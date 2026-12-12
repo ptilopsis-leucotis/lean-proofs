@@ -1,5 +1,6 @@
+import LeanProofs.BraidTrefoil
 import LeanProofs.ChernSimons
-import LeanProofs.KraftInequality
 import LeanProofs.IrrationalPowRational
+import LeanProofs.KraftInequality
 import LeanProofs.QuadraticGaussSum
 import LeanProofs.TicTacToe
